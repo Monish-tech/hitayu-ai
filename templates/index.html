@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hitayu AI</title>
+</head>
+
+<body>
+
+    <h1>Hitayu Disease Prediction</h1>
+
+    <form method="POST">
+
+        <label>Fever (0 or 1)</label>
+        <input type="number" name="fever"><br><br>
+
+        <label>Cough (0 or 1)</label>
+        <input type="number" name="cough"><br><br>
+
+        <label>Headache (0 or 1)</label>
+        <input type="number" name="headache"><br><br>
+
+        <label>Fatigue (0 or 1)</label>
+        <input type="number" name="fatigue"><br><br>
+
+        <button type="submit">
+            Predict Disease
+        </button>
+
+    </form>
+
+    <h2>Disease: {{ prediction }}</h2>
+
+    <h2>Medicine: {{ medicine }}</h2>
+
+</body>
+
+</html>
