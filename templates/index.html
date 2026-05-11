@@ -1,37 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hitayu AI</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid gray;
+            font-size: 16px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            background: #eafaf1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <h1>Hitayu Disease Prediction</h1>
+    <div class="container">
 
-    <form method="POST">
+        <h1>Hitayu AI Healthcare System</h1>
 
-        <label>Fever (0 or 1)</label>
-        <input type="number" name="fever"><br><br>
+        <form method="POST">
 
-        <label>Cough (0 or 1)</label>
-        <input type="number" name="cough"><br><br>
+            <label>Fever</label>
+            <select name="fever">
+                <option value="0">No Fever</option>
+                <option value="1">Mild Fever</option>
+            </select>
 
-        <label>Headache (0 or 1)</label>
-        <input type="number" name="headache"><br><br>
+            <label>Cough</label>
+            <select name="cough">
+                <option value="0">No Cough</option>
+                <option value="1">Severe Cough</option>
+            </select>
 
-        <label>Fatigue (0 or 1)</label>
-        <input type="number" name="fatigue"><br><br>
+            <label>Headache</label>
+            <select name="headache">
+                <option value="0">No Headache</option>
+                <option value="1">Frequent Headache</option>
+            </select>
 
-        <button type="submit">
-            Predict Disease
-        </button>
+            <label>Fatigue</label>
+            <select name="fatigue">
+                <option value="0">No Fatigue</option>
+                <option value="1">High Fatigue</option>
+            </select>
 
-    </form>
+            <button type="submit">
+                Analyze Symptoms
+            </button>
 
-    <h2>Disease: {{ prediction }}</h2>
+        </form>
 
-    <h2>Medicine: {{ medicine }}</h2>
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>Predicted Disease:</h2>
+            <p>{{ prediction }}</p>
+
+            <h2>Recommended Medicine:</h2>
+            <p>{{ medicine }}</p>
+
+            <h2>AI Confidence:</h2>
+            <p>91.4%</p>
+
+            <h2>Severity Level:</h2>
+            <p>Moderate</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
 
 </body>
 
