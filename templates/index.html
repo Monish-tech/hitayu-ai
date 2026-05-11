@@ -10,18 +10,18 @@
 
         body {
             font-family: Arial;
-            background: #f4f7fb;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
             margin: 0;
             padding: 0;
         }
 
         .container {
-            width: 450px;
-            margin: 50px auto;
+            width: 500px;
+            margin: 40px auto;
             background: white;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
         }
 
         h1 {
@@ -46,8 +46,8 @@
         button {
             background: #007bff;
             color: white;
-            cursor: pointer;
             border: none;
+            cursor: pointer;
         }
 
         button:hover {
@@ -55,10 +55,20 @@
         }
 
         .result {
-            background: #eafaf1;
-            padding: 15px;
+            background: #ecfdf5;
+            padding: 20px;
             border-radius: 10px;
             margin-top: 20px;
+        }
+
+        .critical {
+            color: red;
+            font-weight: bold;
+        }
+
+        .moderate {
+            color: orange;
+            font-weight: bold;
         }
 
     </style>
@@ -73,28 +83,49 @@
 
         <form method="POST">
 
-            <label>Fever</label>
+            <label>Select Language</label>
+            <select name="language">
+                <option>English</option>
+                <option>Kannada</option>
+                <option>Hindi</option>
+                <option>Tamil</option>
+                <option>Telugu</option>
+            </select>
+
+            <label>Fever / ಜ್ವರ / बुखार</label>
             <select name="fever">
-                <option value="0">No Fever</option>
-                <option value="1">Mild Fever</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
             </select>
 
-            <label>Cough</label>
+            <label>Cough / ಕೆಮ್ಮು / खांसी</label>
             <select name="cough">
-                <option value="0">No Cough</option>
-                <option value="1">Severe Cough</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
             </select>
 
-            <label>Headache</label>
+            <label>Headache / ತಲೆನೋವು / सिरदर्द</label>
             <select name="headache">
-                <option value="0">No Headache</option>
-                <option value="1">Frequent Headache</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
             </select>
 
-            <label>Fatigue</label>
+            <label>Fatigue / ದಣಿವು / थकान</label>
             <select name="fatigue">
-                <option value="0">No Fatigue</option>
-                <option value="1">High Fatigue</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Vomiting</label>
+            <select name="vomiting">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Body Pain</label>
+            <select name="bodypain">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
             </select>
 
             <button type="submit">
@@ -107,17 +138,25 @@
 
         <div class="result">
 
-            <h2>Predicted Disease:</h2>
+            <h2>Predicted Disease</h2>
             <p>{{ prediction }}</p>
 
-            <h2>Recommended Medicine:</h2>
+            <h2>Recommended Medicine</h2>
             <p>{{ medicine }}</p>
 
-            <h2>AI Confidence:</h2>
-            <p>91.4%</p>
+            <h2>AI Confidence</h2>
+            <p>{{ confidence }}</p>
 
-            <h2>Severity Level:</h2>
-            <p>Moderate</p>
+            <h2>Severity Level</h2>
+
+            {% if severity == "Critical" %}
+                <p class="critical">{{ severity }}</p>
+            {% else %}
+                <p class="moderate">{{ severity }}</p>
+            {% endif %}
+
+            <h2>Regional Language Support Enabled</h2>
+            <p>{{ language }}</p>
 
         </div>
 
@@ -126,5 +165,4 @@
     </div>
 
 </body>
-
 </html>

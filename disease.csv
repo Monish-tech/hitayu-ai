@@ -1,8 +1,13 @@
-fever,cough,headache,fatigue,disease
-1,1,1,1,Flu
-1,1,0,1,Cold
-1,0,1,1,Malaria
-0,0,1,1,Migraine
-0,0,0,1,Diabetes
-1,1,1,0,Viral Fever
-0,1,0,1,Allergy
+fever,cough,headache,fatigue,vomiting,bodypain,disease
+1,1,1,1,0,1,Flu
+1,1,0,1,0,0,Cold
+1,0,1,1,1,1,Malaria
+0,0,1,1,0,0,Migraine
+0,0,0,1,0,0,Diabetes
+1,1,1,0,0,1,Viral Fever
+0,1,0,1,0,0,Allergy
+1,1,1,1,1,1,Dengue
+1,0,0,1,1,1,Typhoid
+0,1,1,0,0,1,Bronchitis
+0,0,1,0,0,0,Stress
+1,1,0,0,0,1,COVID-19
